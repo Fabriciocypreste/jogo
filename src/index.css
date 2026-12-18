@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   X PLUS — visionOS SPATIAL GLASS DESIGN SYSTEM
+   3-tier optical glass with specular top-edge light + automatic fallback
+   to zero-blur simulated glass under [data-perf-mode="true"] (Mali-400 MP).
+   ========================================================================== */
+
+:root,
+[data-theme="obsidian-blue"] {
+  --xp-bg: #04060b;
+  --xp-bg-elevated: #0a101b;
+  --xp-glass-subtle: rgba(20, 28, 44, 0.44);
+  --xp-glass-medium: rgba(18, 26, 42, 0.58);
+  --xp-glass-strong: rgba(13, 19, 32, 0.78);
+  --xp-glass-hover: rgba(34, 48, 76, 0.64);
+  --xp-surface: rgba(18, 26, 42, 0.56);
+  --xp-surface-strong: rgba(14, 21, 35, 0.76);
+  --xp-surface-hover: rgba(32, 46, 72, 0.68);
+  --xp-border: rgba(215, 232, 255, 0.14);
+  --xp-border-strong: rgba(225, 240, 255, 0.26);
+  --xp-specular-top: rgba(255, 255, 255, 0.24);
+  --xp-specular-edge: rgba(255, 255, 255, 0.08);
+  --xp-accent: #2563eb;
+  --xp-accent-bright: #38bdf8;
+  --xp-accent-soft: rgba(56, 189, 248, 0.16);
+  --xp-accent-glow: rgba(56, 189, 248, 0.34);
+  --xp-focus-ring: rgba(125, 211, 252, 0.92);
+  --xp-text: #f5f8ff;
+  --xp-text-secondary: #b4c2d9;
+  --xp-text-muted: #7b8ca8;
+  --xp-ambient-1: rgba(37, 99, 235, 0.28);
+  --xp-ambient-2: rgba(14, 165, 233, 0.16);
+  --xp-ambient-3: rgba(99, 102, 241, 0.12);
+}
+
+[data-theme="emerald-aurora"] {
+  --xp-bg: #030907;
+  --xp-bg-elevated: #081511;
+  --xp-glass-subtle: rgba(16, 36, 30, 0.44);
+  --xp-glass-medium: rgba(14, 32, 27, 0.58);
+  --xp-glass-strong: rgba(10, 24, 20, 0.78);
+  --xp-glass-hover: rgba(24, 56, 46, 0.64);
+  --xp-surface: rgba(14, 32, 27, 0.56);
+  --xp-surface-strong: rgba(11, 26, 21, 0.76);
+  --xp-surface-hover: rgba(22, 52, 42, 0.68);
+  --xp-border: rgba(200, 250, 230, 0.14);
+  --xp-border-strong: rgba(210, 255, 236, 0.26);
+  --xp-specular-top: rgba(255, 255, 255, 0.24);
+  --xp-specular-edge: rgba(255, 255, 255, 0.08);
+  --xp-accent: #059669;
+  --xp-accent-bright: #34d399;
+  --xp-accent-soft: rgba(52, 211, 153, 0.16);
+  --xp-accent-glow: rgba(52, 211, 153, 0.34);
+  --xp-focus-ring: rgba(110, 231, 183, 0.92);
+  --xp-text: #f2fcf8;
+  --xp-text-secondary: #add0c2;
+  --xp-text-muted: #74988a;
+  --xp-ambient-1: rgba(5, 150, 105, 0.28);
+  --xp-ambient-2: rgba(45, 212, 191, 0.16);
+  --xp-ambient-3: rgba(16, 185, 129, 0.12);
+}
+
+[data-theme="titanium-purple"] {
+  --xp-bg: #07060c;
+  --xp-bg-elevated: #110f1d;
+  --xp-glass-subtle: rgba(28, 24, 46, 0.44);
+  --xp-glass-medium: rgba(24, 20, 40, 0.58);
+  --xp-glass-strong: rgba(18, 15, 31, 0.78);
+  --xp-glass-hover: rgba(44, 37, 72, 0.64);
+  --xp-surface: rgba(24, 20, 40, 0.56);
+  --xp-surface-strong: rgba(19, 16, 33, 0.76);
+  --xp-surface-hover: rgba(40, 34, 66, 0.68);
+  --xp-border: rgba(226, 218, 255, 0.15);
+  --xp-border-strong: rgba(235, 228, 255, 0.28);
+  --xp-specular-top: rgba(255, 255, 255, 0.24);
+  --xp-specular-edge: rgba(255, 255, 255, 0.08);
+  --xp-accent: #7c3aed;
+  --xp-accent-bright: #c4b5fd;
+  --xp-accent-soft: rgba(167, 139, 250, 0.18);
+  --xp-accent-glow: rgba(167, 139, 250, 0.36);
+  --xp-focus-ring: rgba(196, 181, 253, 0.94);
+  --xp-text: #f7f5ff;
+  --xp-text-secondary: #c0b8d8;
+  --xp-text-muted: #867ea3;
+  --xp-ambient-1: rgba(124, 58, 237, 0.28);
+  --xp-ambient-2: rgba(167, 139, 250, 0.16);
+  --xp-ambient-3: rgba(99, 102, 241, 0.14);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--xp-bg);
+  color: var(--xp-text);
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+/* Scrollbar hiding for clean 10-foot TV carousels */
+.tv-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.tv-scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   visionOS SPATIAL GLASS MATERIALS
+   ========================================================================== */
+
+.xp-glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 48%, rgba(255, 255, 255, 0.03) 100%),
+    var(--xp-glass-subtle);
+  border: 1px solid var(--xp-border);
+  box-shadow:
+    inset 0 1px 0 var(--xp-specular-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 14px 36px -16px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.xp-glass-floating {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.05) 100%),
+    var(--xp-glass-medium);
+  border: 1px solid var(--xp-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 22px 50px -16px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+}
+
+.xp-glass-strong {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.04) 100%),
+    var(--xp-glass-strong);
+  border: 1px solid var(--xp-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 28px 64px -18px rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(38px) saturate(175%);
+  -webkit-backdrop-filter: blur(38px) saturate(175%);
+}
+
+.xp-btn-primary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 58%),
+    var(--xp-accent);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 12px 28px -10px var(--xp-accent-glow);
+}
+
+/* Automatic Zero-Blur Performance Mode for RK3229 / Mali-400 MP */
+[data-perf-mode="true"] .xp-glass,
+[data-perf-mode="true"] .xp-glass-floating,
+[data-perf-mode="true"] .xp-glass-strong {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--xp-bg-elevated);
+}
+
+/* ==========================================================================
+   visionOS SPECULAR D-PAD FOCUS SYSTEM
+   ========================================================================== */
+
+.tv-focusable {
+  position: relative;
+  outline: none;
+  transition:
+    transform 165ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 165ms ease,
+    background-color 165ms ease,
+    box-shadow 165ms ease,
+    opacity 165ms ease;
+  will-change: transform;
+}
+
+.tv-focusable[data-tv-focused="true"],
+.tv-focusable:focus-visible {
+  z-index: 25;
+  border-color: var(--xp-focus-ring);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 0 2px var(--xp-focus-ring),
+    0 18px 42px -12px rgba(0, 0, 0, 0.85),
+    0 0 28px -6px var(--xp-accent-glow);
+}
+
+.tv-focusable-card[data-tv-focused="true"],
+.tv-focusable-card:focus-visible {
+  transform: translateY(-3px) scale(1.038);
+}
+
+.tv-focusable-tile[data-tv-focused="true"],
+.tv-focusable-tile:focus-visible {
+  transform: translateY(-2px) scale(1.045);
+}
+
+.tv-focusable-btn[data-tv-focused="true"],
+.tv-focusable-btn:focus-visible {
+  transform: scale(1.035);
+}
+
+.tv-focusable-nav[data-tv-focused="true"],
+.tv-focusable-nav:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1.5px var(--xp-focus-ring),
+    0 6px 20px -6px var(--xp-accent-glow);
+}
+
+/* Reduced lift in Mali-400 performance mode */
+[data-perf-mode="true"] .tv-focusable {
+  transition-duration: 70ms;
+}
+
+[data-perf-mode="true"] .tv-focusable-card[data-tv-focused="true"],
+[data-perf-mode="true"] .tv-focusable-tile[data-tv-focused="true"],
+[data-perf-mode="true"] .tv-focusable-btn[data-tv-focused="true"] {
+  transform: scale(1.015);
+}
+
+/* ==========================================================================
+   SPATIAL ATMOSPHERE WALLPAPERS (Rich multi-point ambient depth for glass)
+   ========================================================================== */
+
+.xp-wallpaper-obsidian-horizon {
+  background:
+    radial-gradient(ellipse 68% 48% at 78% 12%, var(--xp-ambient-1), transparent 66%),
+    radial-gradient(ellipse 52% 45% at 18% 82%, var(--xp-ambient-2), transparent 64%),
+    radial-gradient(ellipse 46% 36% at 50% 48%, var(--xp-ambient-3), transparent 70%),
+    linear-gradient(180deg, var(--xp-bg-elevated) 0%, var(--xp-bg) 56%, #020306 100%);
+}
+
+.xp-wallpaper-kinetic-beam {
+  background:
+    linear-gradient(122deg, transparent 16%, var(--xp-ambient-1) 46%, var(--xp-ambient-2) 60%, transparent 78%),
+    radial-gradient(circle at 86% 80%, var(--xp-ambient-3), transparent 54%),
+    var(--xp-bg);
+}
+
+.xp-wallpaper-orbital-night {
+  background:
+    radial-gradient(circle at 50% -14%, var(--xp-ambient-1), transparent 56%),
+    radial-gradient(circle at 84% 34%, var(--xp-ambient-2), transparent 46%),
+    radial-gradient(circle at 14% 72%, var(--xp-ambient-3), transparent 50%),
+    linear-gradient(180deg, #060912 0%, var(--xp-bg) 100%);
+}
+
+.xp-wallpaper-pure-graphite {
+  background: linear-gradient(180deg, var(--xp-bg-elevated) 0%, var(--xp-bg) 100%);
+}
+
+.xp-wallpaper-aurora-sweep {
+  background:
+    radial-gradient(ellipse 84% 44% at 24% 12%, var(--xp-ambient-1), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 86% 70%, var(--xp-ambient-2), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 52% 94%, var(--xp-ambient-3), transparent 65%),
+    var(--xp-bg);
+}
+
+.xp-wallpaper-cinema-stage {
+  background:
+    radial-gradient(ellipse 72% 54% at 50% 18%, var(--xp-ambient-1), transparent 72%),
+    radial-gradient(ellipse 45% 32% at 50% 95%, var(--xp-ambient-2), transparent 70%),
+    linear-gradient(180deg, #040509 0%, var(--xp-bg) 48%, #020305 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-focusable {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "X PLUS — Smart TV Launcher",
+  "description": "Launcher premium de entretenimento para Android TV com navegação por controle remoto, TV ao vivo, catálogos de filmes e séries, esportes e personalização de temas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
